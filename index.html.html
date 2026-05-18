@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automobile Technology LMS</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #07111f;
+      color: white;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      padding: 25px 8%;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #00d4ff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #00d4ff;
+    }
+
+    .hero {
+      margin-top: 150px;
+      max-width: 750px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      line-height: 1.1;
+    }
+
+    .hero span {
+      color: #00d4ff;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-size: 19px;
+      color: #d5d5d5;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 28px;
+      background: #00d4ff;
+      color: #07111f;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      color: #00d4ff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #0d1d33;
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid rgba(0,212,255,0.2);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #00d4ff;
+      box-shadow: 0 0 25px rgba(0,212,255,0.2);
+    }
+
+    .card h3 {
+      color: #00d4ff;
+      margin-bottom: 15px;
+      font-size: 23px;
+    }
+
+    .card p {
+      color: #d0d0d0;
+      line-height: 1.6;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .about-text h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 span {
+      color: #00d4ff;
+    }
+
+    .about-text p {
+      color: #d0d0d0;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      background: #06101c;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .stat-box {
+      padding: 30px;
+      background: #0d1d33;
+      border-radius: 15px;
+    }
+
+    .stat-box h2 {
+      color: #00d4ff;
+      font-size: 42px;
+    }
+
+    .tools {
+      background: #081626;
+    }
+
+    .tool-box {
+      background: #0d1d33;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .tool-box img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 18px;
+    }
+
+    .contact {
+      background: linear-gradient(135deg, #07111f, #0d2b45);
+    }
+
+    form {
+      max-width: 650px;
+      margin: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: #0d1d33;
+      color: white;
+      font-size: 16px;
+    }
+
+    textarea {
+      height: 130px;
+      resize: none;
+    }
+
+    button {
+      padding: 15px;
+      background: #00d4ff;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #030912;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        margin-top: 90px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">AutoTech LMS</div>
+      <ul>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#tools">Workshop</a></li>
+        <li><a href="#contact">Join</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Learn <span>Automobile Technology</span> Like a Professional</h1>
+      <p>
+        A modern learning platform for students who study automobile engineering,
+        vehicle systems, diagnostics, workshop technology, EV systems, and engine performance.
+      </p>
+      <a href="#courses" class="btn">Start Learning</a>
+    </div>
+  </header>
+
+  <section id="courses">
+    <h2 class="section-title">Advanced <span>Courses</span></h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Engine Technology</h3>
+        <p>Study 4-stroke engines, fuel systems, ignition systems, lubrication, cooling, emissions, and engine diagnostics.</p>
+      </div>
+
+      <div class="card">
+        <h3>Transmission Systems</h3>
+        <p>Learn manual transmission, automatic transmission, CVT, torque converters, clutches, and final drive systems.</p>
+      </div>
+
+      <div class="card">
+        <h3>Vehicle Electronics</h3>
+        <p>Understand sensors, actuators, ECU control, CAN communication, wiring diagrams, and diagnostic scanning.</p>
+      </div>
+
+      <div class="card">
+        <h3>Hybrid & EV Technology</h3>
+        <p>Explore electric motors, batteries, inverters, regenerative braking, charging systems, and safety procedures.</p>
+      </div>
+
+      <div class="card">
+        <h3>Automotive Diagnostics</h3>
+        <p>Learn OBD-II scanning, fault code analysis, oscilloscope waveform checking, and troubleshooting methods.</p>
+      </div>
+
+      <div class="card">
+        <h3>Workshop Practice</h3>
+        <p>Develop practical skills in tool usage, safety, maintenance, inspection, disassembly, and component testing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" alt="Automobile workshop">
+
+      <div class="about-text">
+        <h2>Real <span>Automobile Systems</span></h2>
+        <p>
+          This platform is designed for automobile technology students who need both theory and practical understanding.
+          It connects classroom lessons with real workshop applications.
+        </p>
+        <p>
+          You can use this website as an LMS, student project website, course landing page, or automobile learning portal.
+        </p>
+        <a href="#contact" class="btn">Register Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box">
+      <h2>12+</h2>
+      <p>Vehicle Systems</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>50+</h2>
+      <p>Lesson Modules</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>100+</h2>
+      <p>Workshop Tasks</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>24/7</h2>
+      <p>Online Access</p>
+    </div>
+  </section>
+
+  <section id="tools" class="tools">
+    <h2 class="section-title">Workshop <span>Technology</span></h2>
+
+    <div class="cards">
+      <div class="tool-box">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80" alt="Diagnostics">
+        <h3>Diagnostic Scanner</h3>
+        <p>Understand scan tools, live data, fault codes, and ECU communication.</p>
+      </div>
+
+      <div class="tool-box">
+        <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=1000&q=80" alt="Engine">
+        <h3>Engine Testing</h3>
+        <p>Learn compression testing, injector checking, ignition waveform analysis, and performance testing.</p>
+      </div>
+
+      <div class="tool-box">
+        <img src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=1000&q=80" alt="EV">
+        <h3>EV Safety</h3>
+        <p>Learn high-voltage safety, insulation checking, battery handling, and PPE requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Join <span>AutoTech LMS</span></h2>
+
+    <form onsubmit="submitForm(event)">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+
+      <select required>
+        <option value="">Select Course Area</option>
+        <option>Engine Technology</option>
+        <option>Transmission Systems</option>
+        <option>Vehicle Electronics</option>
+        <option>Hybrid & EV Technology</option>
+        <option>Automotive Diagnostics</option>
+      </select>
+
+      <textarea placeholder="Your Message"></textarea>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 Automobile Technology LMS. Designed for Automobile Technology Students.</p>
+  </footer>
+
+  <script>
+    function submitForm(event) {
+      event.preventDefault();
+      alert("Registration submitted successfully!");
+    }
+  </script>
+
+</body>
+</html>
